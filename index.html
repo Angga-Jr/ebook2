@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Beli Rumah Pertama — sekilas.rumah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #070D18;
+  --surface:   #0D1B2E;
+  --card:      #122035;
+  --elevated:  #1A2F45;
+  --gold:      #E8B84B;
+  --gold2:     #F5D98A;
+  --goldim:    rgba(232,184,75,0.12);
+  --bgold:     rgba(232,184,75,0.22);
+  --cream:     #F5F0E8;
+  --soft:      rgba(245,240,232,0.65);
+  --dim:       rgba(245,240,232,0.32);
+  --faint:     rgba(245,240,232,0.10);
+  --border:    rgba(255,255,255,0.07);
+  --red:       #E05252;
+  --green:     #4DB87A;
+  --amber:     #F59E0B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+}
+
+/* ── PROGRESS INDICATOR ── */
+#reading-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  z-index:1000;width:0%;transition:width 0.1s linear;
+}
+
+/* ── FLOATING PROGRESS BOX ── */
+#progress-float{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--surface);
+  border:1px solid var(--bgold);
+  border-radius:16px;padding:16px 20px;
+  z-index:200;min-width:180px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);
+  transition:all 0.3s;
+}
+#progress-float:hover{border-color:var(--gold);}
+.pf-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
+.pf-count{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1;}
+.pf-total{font-size:13px;color:var(--dim);}
+.pf-bar-bg{height:4px;background:rgba(255,255,255,0.07);border-radius:100px;margin-top:10px;overflow:hidden;}
+.pf-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:100px;transition:width 0.4s ease;width:0%;}
+
+/* ── PAGE WRAPPER ── */
+.page-wrap{max-width:760px;margin:0 auto;padding:0 32px;}
+@media(max-width:600px){.page-wrap{padding:0 20px;}}
+
+/* ══ COVER PAGE ══ */
+.cover{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:80px 0 60px;
+  position:relative;
+  overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 30%,rgba(232,184,75,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse at 80% 70%,rgba(30,47,80,0.5) 0%,transparent 60%),
+    repeating-linear-gradient(
+      0deg,transparent,transparent 59px,
+      rgba(255,255,255,0.012) 59px,rgba(255,255,255,0.012) 60px
+    );
+  pointer-events:none;
+}
+
+.cover-edition{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:32px;
+}
+.cover-edition::before{content:'';width:28px;height:1.5px;background:var(--gold);}
+
+.cover-eyebrow{
+  font-size:14px;color:var(--soft);font-weight:300;
+  margin-bottom:16px;font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+}
+
+.cover-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,7vw,72px);
+  font-weight:900;color:var(--cream);
+  letter-spacing:-2.5px;line-height:0.95;
+  margin-bottom:20px;
+}
+.cover-title .accent{color:var(--gold);font-style:italic;}
+
+.cover-subtitle{
+  font-size:18px;color:var(--soft);
+  font-weight:300;line-height:1.55;
+  max-width:500px;margin-bottom:48px;
+}
+
+.cover-stats{
+  display:flex;gap:32px;flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.cs-item{display:flex;flex-direction:column;gap:3px;}
+.cs-num{
+  font-family:'Space Mono',monospace;
+  font-size:32px;font-weight:700;color:var(--gold);line-height:1;
+}
+.cs-lbl{font-size:12px;color:var(--dim);}
+
+.cover-divider{
+  width:100%;height:1px;
+  background:linear-gradient(to right,var(--bgold),transparent);
+  margin-bottom:36px;
+}
+
+.cover-meta{
+  display:flex;align-items:center;gap:16px;
+}
+.cover-logo{
+  display:flex;align-items:center;gap:12px;
+}
+.cover-logo-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--bgold);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.cover-brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;color:var(--gold);letter-spacing:-0.2px;
+}
+.cover-brand-tag{font-size:11px;color:var(--dim);margin-top:1px;}
+.cover-usp{
+  margin-left:auto;
+  background:var(--goldim);border:1px solid var(--bgold);
+  border-radius:100px;padding:6px 16px;
+  font-size:11px;font-weight:600;color:var(--gold);
+  letter-spacing:0.5px;
+}
+
+/* ── COVER BOTTOM STRIP ── */
+.cover-note{
+  margin-top:48px;padding:20px 24px;
+  background:rgba(232,184,75,0.05);
+  border:1px solid var(--bgold);border-radius:12px;
+  font-size:13px;color:var(--soft);line-height:1.7;
+}
+.cover-note strong{color:var(--cream);}
+
+/* ══ INNER PAGES ══ */
+.inner-page{padding:72px 0;}
+
+/* Section labels */
+.sec-label{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::before{content:'';width:20px;height:1.5px;background:var(--gold);}
+
+/* Section headers */
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:700;color:var(--cream);
+  letter-spacing:-1px;line-height:1.1;
+  margin-bottom:12px;
+}
+.sec-title em{color:var(--gold);font-style:italic;}
+
+.sec-sub{
+  font-size:15px;color:var(--soft);
+  line-height:1.75;max-width:580px;
+  margin-bottom:48px;
+}
+
+/* ══ CHECKLIST PHASE HEADER ══ */
+.phase-header{
+  display:flex;align-items:flex-start;gap:20px;
+  margin-bottom:24px;margin-top:56px;
+  padding:24px 28px;
+  background:var(--surface);
+  border-radius:16px;
+  border-left:4px solid var(--gold);
+  position:relative;overflow:hidden;
+}
+.phase-header::after{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--goldim);pointer-events:none;
+}
+.phase-num{
+  font-family:'Playfair Display',serif;
+  font-size:52px;font-weight:900;color:rgba(232,184,75,0.2);
+  line-height:1;flex-shrink:0;letter-spacing:-2px;
+}
+.phase-info{}
+.phase-tag{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:5px;
+}
+.phase-title{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--cream);
+  letter-spacing:-0.4px;line-height:1.2;margin-bottom:6px;
+}
+.phase-desc{font-size:13px;color:var(--soft);line-height:1.6;}
+.phase-count{
+  margin-left:auto;flex-shrink:0;
+  font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--gold);
+  background:var(--goldim);border:1px solid var(--bgold);
+  padding:4px 12px;border-radius:100px;white-space:nowrap;
+  height:fit-content;margin-top:2px;
+}
+
+/* ══ CHECKLIST ITEM ══ */
+.checklist-item{
+  display:flex;align-items:flex-start;gap:0;
+  margin-bottom:16px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--card);
+  transition:border-color 0.2s,box-shadow 0.2s;
+  cursor:pointer;
+}
+.checklist-item:hover{
+  border-color:var(--bgold);
+  box-shadow:0 4px 24px rgba(0,0,0,0.3);
+}
+.checklist-item.checked{
+  border-color:rgba(77,184,122,0.3);
+  background:rgba(77,184,122,0.04);
+}
+.checklist-item.checked .ci-num{background:rgba(77,184,122,0.15);color:var(--green);}
+.checklist-item.checked .ci-title{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(245,240,232,0.2);}
+.checklist-item.checked .ci-check{background:var(--green);border-color:var(--green);}
+.checklist-item.checked .ci-check::after{content:'✓';color:var(--bg);}
+
+.ci-num{
+  width:52px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--goldim);
+  font-family:'Space Mono',monospace;
+  font-size:13px;font-weight:700;color:var(--gold);
+  min-height:100%;align-self:stretch;
+}
+
+.ci-body{flex:1;padding:18px 20px;}
+
+.ci-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:0;}
+
+.ci-check{
+  width:22px;height:22px;border-radius:6px;
+  border:1.5px solid var(--border);
+  flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;font-size:13px;font-weight:700;
+  cursor:pointer;
+}
+
+.ci-content{flex:1;}
+.ci-title{
+  font-size:15px;font-weight:600;color:var(--cream);
+  line-height:1.4;margin-bottom:6px;
+  transition:color 0.2s;
+}
+.ci-why{
+  font-size:13.5px;color:var(--soft);
+  line-height:1.7;
+}
+.ci-why strong{color:var(--cream);}
+
+.ci-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.ci-tag{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.5px;padding:3px 10px;
+  border-radius:100px;border:1px solid;
+}
+.ci-tag.urgent{color:var(--red);border-color:rgba(224,82,82,0.3);background:rgba(224,82,82,0.07);}
+.ci-tag.tip{color:var(--gold);border-color:var(--bgold);background:var(--goldim);}
+.ci-tag.legal{color:#7EB8FF;border-color:rgba(126,184,255,0.25);background:rgba(126,184,255,0.07);}
+.ci-tag.financial{color:var(--green);border-color:rgba(77,184,122,0.25);background:rgba(77,184,122,0.07);}
+.ci-tag.physical{color:var(--amber);border-color:rgba(245,158,11,0.25);background:rgba(245,158,11,0.07);}
+
+/* ── INSIGHT CALLOUT ── */
+.insight-box{
+  background:rgba(232,184,75,0.05);
+  border:1px solid var(--bgold);
+  border-left:4px solid var(--gold);
+  border-radius:0 12px 12px 0;
+  padding:16px 20px;margin:8px 0 0;
+}
+.ib-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.ib-text{font-size:13px;color:var(--soft);line-height:1.65;}
+.ib-text strong{color:var(--cream);}
+
+/* ── WARNING CALLOUT ── */
+.warn-box{
+  background:rgba(224,82,82,0.05);
+  border:1px solid rgba(224,82,82,0.2);
+  border-left:4px solid var(--red);
+  border-radius:0 12px 12px 0;
+  padding:14px 18px;margin:8px 0 0;
+}
+.wb-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:5px;}
+.wb-text{font-size:13px;color:rgba(245,240,232,0.55);line-height:1.65;}
+.wb-text strong{color:var(--cream);}
+
+/* ── PAGE BREAK ── */
+.page-break{
+  width:100%;margin:64px 0;
+  display:flex;align-items:center;gap:16px;
+}
+.pb-line{flex:1;height:1px;background:var(--border);}
+.pb-dot{width:6px;height:6px;border-radius:50%;background:var(--bgold);}
+
+/* ── COMPLETION SECTION ── */
+.completion-section{
+  padding:72px 0 48px;text-align:center;
+}
+.comp-seal{
+  width:120px;height:120px;margin:0 auto 28px;
+}
+.comp-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,44px);
+  font-weight:900;color:var(--cream);
+  letter-spacing:-1px;margin-bottom:12px;
+}
+.comp-title em{color:var(--gold);font-style:italic;}
+.comp-sub{
+  font-size:16px;color:var(--soft);
+  max-width:480px;margin:0 auto 40px;line-height:1.7;
+}
+.comp-divider{
+  width:60px;height:2px;background:var(--gold);
+  margin:0 auto 40px;opacity:0.5;
+}
+.comp-next{
+  background:var(--surface);
+  border:1px solid var(--bgold);
+  border-radius:20px;padding:36px 40px;
+  text-align:left;max-width:560px;margin:0 auto;
+}
+.comp-next-label{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:12px;
+}
+.comp-next-title{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--cream);
+  letter-spacing:-0.4px;margin-bottom:12px;
+}
+.comp-next-desc{font-size:14px;color:var(--soft);line-height:1.7;margin-bottom:20px;}
+.comp-next-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:var(--bg);
+  font-size:13px;font-weight:700;
+  padding:11px 24px;border-radius:100px;
+}
+
+/* ── CTA APRESIASI ── */
+.apresiasi-section{
+  background:linear-gradient(135deg,var(--surface) 0%,rgba(26,47,69,0.5) 100%);
+  border:1px solid var(--bgold);border-radius:20px;
+  padding:48px 40px;text-align:center;
+  margin:64px 0;position:relative;overflow:hidden;
+}
+.apresiasi-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(232,184,75,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.ap-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:16px;
+}
+.ap-title{
+  font-family:'Playfair Display',serif;
+  font-size:30px;font-weight:900;color:var(--cream);
+  letter-spacing:-0.7px;margin-bottom:12px;line-height:1.1;
+}
+.ap-title em{color:var(--gold);font-style:italic;}
+.ap-sub{
+  font-size:15px;color:var(--soft);
+  max-width:420px;margin:0 auto 32px;line-height:1.65;
+}
+.ap-note{
+  font-size:12px;color:var(--dim);margin-top:14px;
+}
+.ap-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);color:var(--bg);
+  font-size:15px;font-weight:700;
+  padding:14px 32px;border-radius:100px;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.2s;cursor:pointer;border:none;
+}
+.ap-btn:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,184,75,0.25);}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:36px 0 56px;
+  text-align:center;
+}
+.footer-brand{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;color:var(--gold);
+  margin-bottom:6px;
+}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:15px;
+  color:var(--dim);margin-bottom:16px;
+}
+.footer-disclaimer{
+  font-size:11px;color:rgba(245,240,232,0.2);
+  max-width:480px;margin:0 auto;line-height:1.7;
+}
+
+/* ── PRINT ── */
+@media print{
+  #reading-bar,#progress-float{display:none!important;}
+  .checklist-item{break-inside:avoid;}
+  .page-break{break-after:page;}
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeUp 0.6s ease both;}
+.d1{animation-delay:0.1s;}.d2{animation-delay:0.2s;}.d3{animation-delay:0.3s;}.d4{animation-delay:0.4s;}
+</style>
+</head>
+<body>
+
+<div id="reading-bar"></div>
+
+<!-- FLOATING PROGRESS -->
+<div id="progress-float">
+  <div class="pf-label">Progress Kamu</div>
+  <div style="display:flex;align-items:baseline;gap:4px;">
+    <div class="pf-count" id="pf-count">0</div>
+    <div class="pf-total">/ 27 item</div>
+  </div>
+  <div class="pf-bar-bg"><div class="pf-bar-fill" id="pf-fill"></div></div>
+</div>
+
+<!-- ══ COVER ══ -->
+<div class="page-wrap">
+<div class="cover fade-in">
+
+  <div class="cover-edition d1">Edisi Kedua</div>
+  <div class="cover-eyebrow d1">sekilas.rumah — Seri Panduan Pembeli Pertama</div>
+
+  <h1 class="cover-title d2">
+    Checklist<br>Beli Rumah<br><span class="accent">Pertama.</span>
+  </h1>
+
+  <p class="cover-subtitle d3">
+    27 hal yang wajib kamu cek — dari persiapan finansial hingga hari serah terima kunci. Disusun berurutan sesuai tahapan yang akan kamu lalui.
+  </p>
+
+  <div class="cover-stats d3">
+    <div class="cs-item">
+      <div class="cs-num">27</div>
+      <div class="cs-lbl">Item Checklist</div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-num">6</div>
+      <div class="cs-lbl">Fase Pembelian</div>
+    </div>
+    <div class="cs-item">
+      <div class="cs-num">100%</div>
+      <div class="cs-lbl">Dari Sisi Pembeli</div>
+    </div>
+  </div>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-meta d4">
+    <div class="cover-logo">
+      <div class="cover-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 60 60" fill="none">
+          <polyline points="6,30 30,8 54,30" fill="none" stroke="#E8B84B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="12" y="30" width="36" height="22" rx="2.5" fill="none" stroke="rgba(245,240,232,0.6)" stroke-width="1.6"/>
+          <rect x="22" y="36" width="16" height="16" rx="1.5" fill="none" stroke="rgba(245,240,232,0.35)" stroke-width="1.3"/>
+          <circle cx="30" cy="8" r="3" fill="#E8B84B"/>
+        </svg>
+      </div>
+      <div>
+        <div class="cover-brand-name">sekilas.rumah</div>
+        <div class="cover-brand-tag">Wawasan Property. Bahasa Manusia.</div>
+      </div>
+    </div>
+    <div class="cover-usp">✦ Bayar Seikhlasnya</div>
+  </div>
+
+  <div class="cover-note d4">
+    <strong>Catatan dari penyusun:</strong> Checklist ini dirancang agar bisa kamu ikuti secara berurutan — dari hari pertama kamu mulai serius mencari properti, hingga hari kunci diserahkan ke tanganmu. Setiap item dilengkapi penjelasan <em>mengapa</em> hal itu penting, bukan sekadar daftar yang harus dicentang.
+  </div>
+
+</div>
+</div>
+
+<!-- ══ DIVIDER ══ -->
+<div class="page-wrap">
+<div class="page-break"><div class="pb-line"></div><div class="pb-dot"></div><div class="pb-line"></div></div>
+</div>
+
+<!-- ══ CARA MENGGUNAKAN ══ -->
+<div class="page-wrap">
+<div class="inner-page" style="padding-top:40px;">
+  <div class="sec-label">Sebelum Mulai</div>
+  <h2 class="sec-title">Cara Menggunakan<br><em>Checklist Ini</em></h2>
+  <p class="sec-sub">Checklist ini paling efektif jika dibuka saat kamu sudah punya satu atau dua kandidat properti di kepala — bukan sebagai panduan teoritis semata.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div style="padding:22px;background:var(--card);border-radius:14px;border:1px solid var(--border);">
+      <div style="font-size:20px;margin-bottom:10px;">🗂️</div>
+      <div style="font-size:14px;font-weight:600;color:var(--cream);margin-bottom:6px;">Ikuti Urutannya</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.6;">6 fase disusun sesuai tahapan nyata proses beli properti. Jangan loncat ke fase transaksi sebelum fase riset selesai.</div>
+    </div>
+    <div style="padding:22px;background:var(--card);border-radius:14px;border:1px solid var(--border);">
+      <div style="font-size:20px;margin-bottom:10px;">✅</div>
+      <div style="font-size:14px;font-weight:600;color:var(--cream);margin-bottom:6px;">Klik untuk Centang</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.6;">Setiap item bisa langsung dicentang di halaman ini. Progress tersimpan di sesi ini — buka fullscreen untuk screenshot checklist yang sudah kamu centang.</div>
+    </div>
+    <div style="padding:22px;background:var(--card);border-radius:14px;border:1px solid var(--border);">
+      <div style="font-size:20px;margin-bottom:10px;">🏷️</div>
+      <div style="font-size:14px;font-weight:600;color:var(--cream);margin-bottom:6px;">Baca Labelnya</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.6;"><span style="color:var(--red);font-weight:600;">Urgent</span> = jangan lewati. <span style="color:#7EB8FF;font-weight:600;">Legal</span> = butuh verifikasi dokumen. <span style="color:var(--green);font-weight:600;">Finansial</span> = hitung sebelum lanjut. <span style="color:var(--amber);font-weight:600;">Fisik</span> = survei langsung.</div>
+    </div>
+    <div style="padding:22px;background:var(--card);border-radius:14px;border:1px solid rgba(232,184,75,0.2);background:rgba(232,184,75,0.04);">
+      <div style="font-size:20px;margin-bottom:10px;">💡</div>
+      <div style="font-size:14px;font-weight:600;color:var(--gold);margin-bottom:6px;">Baca Kotak Insight</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.6;">Di beberapa item ada kotak insight tambahan. Isinya adalah konteks yang sering tidak ada di panduan lain — justru di sini nilai tambahnya.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="page-wrap">
+<div class="page-break"><div class="pb-line"></div><div class="pb-dot"></div><div class="pb-line"></div></div>
+</div>
+
+<!-- ══ CHECKLIST ══ -->
+<div class="page-wrap">
+<div class="inner-page" style="padding-top:20px;">
+  <div class="sec-label">27 Item</div>
+  <h2 class="sec-title">Checklist Lengkap<br><em>Beli Rumah Pertama</em></h2>
+
+
+<!-- ═══ FASE 1: PERSIAPAN FINANSIAL ═══ -->
+<div class="phase-header">
+  <div class="phase-num">01</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Pertama — Sebelum Mulai Mencari</div>
+    <div class="phase-title">Persiapan Finansial</div>
+    <div class="phase-desc">Banyak yang langsung survei properti sebelum keuangannya siap. Lima item ini menentukan apakah kamu benar-benar siap — atau hanya merasa siap.</div>
+  </div>
+  <div class="phase-count">5 item</div>
+</div>
+
+<!-- Item 1 -->
+<div class="checklist-item" id="item-1" onclick="toggleItem(1)">
+  <div class="ci-num">01</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-1"></div>
+      <div class="ci-content">
+        <div class="ci-title">Hitung Debt-to-Income (DTI) ratio kamu secara jujur</div>
+        <div class="ci-why">DTI adalah persentase total cicilan hutang terhadap penghasilan bersih per bulan. Bank biasanya membatasi DTI maksimal 40% — artinya jika gaji bersihmu Rp 10 juta dan cicilan kartu kredit + kendaraan sudah Rp 2 juta, kamu hanya punya ruang cicilan KPR sekitar Rp 2 juta lagi. <strong>Hitung ini sebelum survei properti apapun</strong>, bukan setelah jatuh hati dengan satu unit.</div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Formula Cepat</div>
+      <div class="ib-text">DTI = (Total Cicilan per Bulan ÷ Penghasilan Bersih) × 100. Jika DTI kamu sudah di atas 30% <em>sebelum</em> KPR, bank mungkin akan mempersulit proses pengajuanmu — bahkan sebelum melihat propertinya.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 2 -->
+<div class="checklist-item" id="item-2" onclick="toggleItem(2)">
+  <div class="ci-num">02</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-2"></div>
+      <div class="ci-content">
+        <div class="ci-title">Siapkan dana total — bukan hanya DP</div>
+        <div class="ci-why">DP adalah biaya terbesar, tapi bukan satu-satunya. BPHTB, biaya notaris, provisi KPR, asuransi, balik nama, dan potensi renovasi awal bisa menambah 8–15% dari harga properti. <strong>Hitung semua komponen ini sebelum menentukan kisaran harga properti yang kamu cari.</strong> Bukan sebaliknya.</div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 3 -->
+<div class="checklist-item" id="item-3" onclick="toggleItem(3)">
+  <div class="ci-num">03</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-3"></div>
+      <div class="ci-content">
+        <div class="ci-title">Bersihkan catatan kredit sebelum mengajukan KPR</div>
+        <div class="ci-why">Bank akan menarik SLIK OJK (dahulu BI Checking) untuk menilai riwayat kreditmu. Kredit bermasalah — bahkan yang sudah lunas — bisa mempengaruhi persetujuan KPR. Cek SLIK OJK sendiri minimal 3 bulan sebelum rencana pengajuan KPR, <strong>sehingga masih ada waktu untuk membersihkan catatan jika ada yang bermasalah.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Yang Sering Tidak Diketahui</div>
+      <div class="ib-text">Kamu bisa cek SLIK OJK secara mandiri dan gratis melalui website resmi OJK — tidak perlu ke bank terlebih dahulu. Kalau ada catatan kolektibilitas 2–5, segera hubungi lembaga keuangan terkait untuk proses pemutihan sebelum apply KPR.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 4 -->
+<div class="checklist-item" id="item-4" onclick="toggleItem(4)">
+  <div class="ci-num">04</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-4"></div>
+      <div class="ci-content">
+        <div class="ci-title">Tetapkan prioritas: lokasi vs luas vs kondisi vs harga</div>
+        <div class="ci-why">Dalam anggaran yang terbatas, kamu tidak bisa mendapat semuanya. Menetapkan hierarki prioritas sebelum survei mencegah kamu berkompromi pada hal yang paling penting. <strong>Jika lokasi adalah prioritas utama, kamu mungkin harus menerima luas yang lebih kecil atau kondisi yang butuh renovasi.</strong> Tentukan ini sebelum melihat satu properti pun.</div>
+        <div class="ci-tags">
+          <span class="ci-tag tip">Tips</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 5 -->
+<div class="checklist-item" id="item-5" onclick="toggleItem(5)">
+  <div class="ci-num">05</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-5"></div>
+      <div class="ci-content">
+        <div class="ci-title">Siapkan dana darurat yang terpisah dari dana properti</div>
+        <div class="ci-why">Ini adalah item yang paling sering diabaikan. Setelah semua biaya pembelian dibayar, kamu harus masih punya minimal <strong>6 bulan pengeluaran</strong> — termasuk cicilan KPR — dalam rekening terpisah yang tidak disentuh. Beli rumah tanpa dana darurat adalah risiko finansial yang serius jika ada kejadian tak terduga di bulan-bulan pertama.</div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box">
+      <div class="wb-label">⚠ Yang Sering Terjadi</div>
+      <div class="wb-text">Banyak pembeli pertama menghabiskan <em>semua</em> tabungan untuk DP dan biaya transaksi, lalu tidak punya buffer ketika atap bocor, instalasi listrik bermasalah, atau ada pengeluaran tak terduga di tempat kerja. Rumah baru tidak selalu bebas masalah.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FASE 2: RISET PROPERTI & LOKASI ═══ -->
+<div class="phase-header">
+  <div class="phase-num">02</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Kedua — Sebelum Shortlist</div>
+    <div class="phase-title">Riset Properti & Lokasi</div>
+    <div class="phase-desc">Sebagian besar pembeli survei terlalu sedikit properti sebelum memutuskan. Lima item ini memastikan keputusanmu berdasarkan data, bukan perasaan sesaat.</div>
+  </div>
+  <div class="phase-count">5 item</div>
+</div>
+
+<!-- Item 6 -->
+<div class="checklist-item" id="item-6" onclick="toggleItem(6)">
+  <div class="ci-num">06</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-6"></div>
+      <div class="ci-content">
+        <div class="ci-title">Bandingkan minimal 5 properti sebelum masuk fase shortlist</div>
+        <div class="ci-why">Angka 5 bukan angka acak — ini threshold minimum untuk mulai memiliki referensi harga yang valid di suatu area. Dengan membandingkan kurang dari itu, kamu rentan membuat keputusan berdasarkan framing dari satu penjual. <strong>5 properti memberikanmu gambaran harga pasar yang jauh lebih objektif.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag tip">Tips</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 7 -->
+<div class="checklist-item" id="item-7" onclick="toggleItem(7)">
+  <div class="ci-num">07</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-7"></div>
+      <div class="ci-content">
+        <div class="ci-title">Survei lokasi di tiga waktu berbeda: pagi, sore, dan malam — plus saat hujan</div>
+        <div class="ci-why">Karakter sebuah lokasi berubah drastis di waktu berbeda. Area yang terlihat tenang di siang hari bisa ramai dan berisik di pagi hari kerja. Jalur yang terasa lancar saat survei bisa macet total di jam pulang kantor. <strong>Dan satu hal yang tidak bisa terlihat kecuali saat hujan: apakah area itu banjir.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag physical">Fisik</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Satu Hal Khusus untuk Dicek Saat Hujan</div>
+      <div class="ib-text">Perhatikan bukan hanya apakah jalan depan banjir, tapi apakah air masuk ke halaman atau garasi. Banjir setinggi mata kaki di garasi sudah cukup untuk merusak kendaraan dan merusak fondasi dalam jangka panjang.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 8 -->
+<div class="checklist-item" id="item-8" onclick="toggleItem(8)">
+  <div class="ci-num">08</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-8"></div>
+      <div class="ci-content">
+        <div class="ci-title">Verifikasi peruntukan lahan di peta RTRW daerah setempat</div>
+        <div class="ci-why">RTRW (Rencana Tata Ruang Wilayah) menentukan apakah sebuah lahan boleh digunakan sebagai hunian. Lahan yang berstatus "zona industri" atau "zona hijau" dalam RTRW tidak boleh dibangun rumah secara hukum — <strong>dan ini bisa membuat propertinya tidak bisa dilegalisasi, bahkan jika bangunan sudah berdiri bertahun-tahun.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Cara Cek RTRW</div>
+      <div class="ib-text">Sebagian besar kabupaten/kota di Indonesia sudah punya peta RTRW digital yang bisa diakses melalui website resmi pemerintah daerah atau melalui aplikasi GISTARU Kementerian ATR/BPN. Kamu juga bisa tanya langsung ke kantor kecamatan setempat.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 9 -->
+<div class="checklist-item" id="item-9" onclick="toggleItem(9)">
+  <div class="ci-num">09</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-9"></div>
+      <div class="ci-content">
+        <div class="ci-title">Cek apakah ada rencana proyek infrastruktur pemerintah di sekitar area</div>
+        <div class="ci-why">Dua sisi dari koin yang sama: proyek infrastruktur bisa meningkatkan nilai properti secara signifikan (jalan tol, MRT, kawasan industri baru), atau bisa menurunkan kualitas hidup dalam jangka pendek (konstruksi bertahun-tahun, kebisingan, debu). <strong>Tapi yang paling penting: pastikan tidak ada rencana pembebasan lahan yang mengenai properti incaranmu.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box">
+      <div class="wb-label">⚠ Risiko Pembebasan Lahan</div>
+      <div class="wb-text">Lahan yang masuk dalam jalur proyek infrastruktur pemerintah bisa dibebaskan dengan harga yang ditetapkan pemerintah — tidak selalu sesuai harga pasar. Cek LKPP dan website Kementerian PUPR untuk daftar proyek strategis nasional.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 10 -->
+<div class="checklist-item" id="item-10" onclick="toggleItem(10)">
+  <div class="ci-num">10</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-10"></div>
+      <div class="ci-content">
+        <div class="ci-title">Bicara dengan minimal tiga warga sekitar — tanpa ditemani agen</div>
+        <div class="ci-why">Warga sekitar adalah sumber informasi paling jujur yang tidak bisa kamu beli. Mereka tahu tentang banjir yang tidak tercatat, tetangga yang bermasalah, kebisingan yang baru muncul di malam hari, dan hal-hal lain yang tidak akan pernah ada di brosur. <strong>Lakukan ini tanpa agen di sisi kamu</strong> — kehadiran agen seringkali membuat warga lebih berhati-hati dalam berbicara.</div>
+        <div class="ci-tags">
+          <span class="ci-tag tip">Tips</span>
+          <span class="ci-tag physical">Fisik</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FASE 3: INSPEKSI FISIK BANGUNAN ═══ -->
+<div class="phase-header">
+  <div class="phase-num">03</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Ketiga — Saat Survei Properti</div>
+    <div class="phase-title">Inspeksi Fisik Bangunan</div>
+    <div class="phase-desc">Lima hal ini tidak bisa kamu verifikasi dari foto atau video. Wajib dilakukan secara langsung — jangan delegasikan ke agen.</div>
+  </div>
+  <div class="phase-count">5 item</div>
+</div>
+
+<!-- Item 11 -->
+<div class="checklist-item" id="item-11" onclick="toggleItem(11)">
+  <div class="ci-num">11</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-11"></div>
+      <div class="ci-content">
+        <div class="ci-title">Periksa tanda-tanda retak struktural pada dinding dan pondasi</div>
+        <div class="ci-why">Tidak semua retak sama berbahayanya. Retak rambut horizontal di dinding biasanya hanya masalah kosmetik dari penyusutan material. Tapi retak diagonal yang lebar atau retak vertikal yang menerus dari pondasi ke atas adalah tanda potensi masalah struktural serius. <strong>Perbedaan biayanya antara pengecatan ulang vs perbaikan struktural bisa berbeda puluhan kali lipat.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag physical">Fisik</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Yang Harus Dicek Secara Spesifik</div>
+      <div class="ib-text">Tekan dinding dengan jempol di beberapa titik — jika terasa kopong atau berbunyi hollow, ada kemungkinan ada rongga di balik plester. Cek juga apakah lantai terasa tidak rata atau ada bagian yang "kopong" saat diinjak. Ini bisa mengindikasikan masalah pondasi.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 12 -->
+<div class="checklist-item" id="item-12" onclick="toggleItem(12)">
+  <div class="ci-num">12</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-12"></div>
+      <div class="ci-content">
+        <div class="ci-title">Uji semua stopkontak, saklar, dan MCB di panel listrik</div>
+        <div class="ci-why">Masalah instalasi listrik adalah salah satu biaya tersembunyi terbesar di rumah second — dan yang paling tidak kelihatan saat survei biasa. <strong>Bawa charger atau alat pengujian sederhana, colokkan ke setiap stopkontak, dan nyalakan setiap saklar.</strong> Minta penjual untuk menunjukkan MCB dan tanyakan kapasitas daya yang terpasang.</div>
+        <div class="ci-tags">
+          <span class="ci-tag physical">Fisik</span>
+          <span class="ci-tag tip">Tips</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 13 -->
+<div class="checklist-item" id="item-13" onclick="toggleItem(13)">
+  <div class="ci-num">13</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-13"></div>
+      <div class="ci-content">
+        <div class="ci-title">Nyalakan semua keran air dan siram semua toilet — simultan</div>
+        <div class="ci-why">Tekanan air yang cukup saat satu keran dibuka belum tentu cukup saat tiga keran dibuka bersamaan. Uji ini mensimulasikan kondisi pagi hari ketika semua penghuni menggunakan air sekaligus. <strong>Selain tekanan, cek juga apakah ada rembesan di bawah westafel, di sekitar pipa toilet, atau di langit-langit bawah kamar mandi lantai atas.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag physical">Fisik</span>
+          <span class="ci-tag urgent">Urgent</span>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box">
+      <div class="wb-label">⚠ Rembesan Air Tersembunyi</div>
+      <div class="wb-text">Noda kuning atau kecoklatan di plafon adalah tanda rembesan yang sudah berlangsung lama. Rembesan air bisa merusak struktur bangunan secara diam-diam selama bertahun-tahun sebelum terlihat dari luar. Biaya perbaikannya seringkali jauh melebihi yang terlihat.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 14 -->
+<div class="checklist-item" id="item-14" onclick="toggleItem(14)">
+  <div class="ci-num">14</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-14"></div>
+      <div class="ci-content">
+        <div class="ci-title">Periksa kondisi atap dan sistem drainase dari luar dan dari dalam</div>
+        <div class="ci-why">Minta izin untuk naik ke area loteng atau atap jika memungkinkan. Cek apakah ada genteng yang retak, bergeser, atau berlumut tebal. Di dalam rumah, cek langit-langit di seluruh ruangan untuk tanda rembesan. <strong>Biaya penggantian atap total untuk rumah standar bisa mencapai Rp 20–50 juta — ini bukan biaya yang bisa diabaikan dalam kalkulasi pembelian.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag physical">Fisik</span>
+          <span class="ci-tag tip">Tips</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 15 -->
+<div class="checklist-item" id="item-15" onclick="toggleItem(15)">
+  <div class="ci-num">15</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-15"></div>
+      <div class="ci-content">
+        <div class="ci-title">Ukur ulang luas bangunan dan luas tanah secara fisik</div>
+        <div class="ci-why">Luas yang tertera di sertifikat dan di iklan tidak selalu mencerminkan luas aktual yang bisa digunakan. Ada lahan yang terpotong untuk jalan, saluran drainase publik, atau tembok pembatas yang dibangun di dalam batas lahan. <strong>Gunakan meteran atau aplikasi pengukur jarak — perbedaan 5–10 m² di Jakarta bisa bernilai Rp 10–50 juta.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag physical">Fisik</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FASE 4: DUE DILIGENCE HUKUM ═══ -->
+<div class="phase-header">
+  <div class="phase-num">04</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Keempat — Sebelum DP</div>
+    <div class="phase-title">Due Diligence Hukum</div>
+    <div class="phase-desc">Fase ini yang paling diabaikan karena terasa membosankan. Tapi ini yang paling mahal konsekuensinya jika dilewati. Jangan bayar DP sebelum enam item ini selesai.</div>
+  </div>
+  <div class="phase-count">6 item</div>
+</div>
+
+<!-- Item 16 -->
+<div class="checklist-item" id="item-16" onclick="toggleItem(16)">
+  <div class="ci-num">16</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-16"></div>
+      <div class="ci-content">
+        <div class="ci-title">Cek apakah lahan berada di zona risiko banjir, longsor, atau sempadan</div>
+        <div class="ci-why">Zona sempadan sungai, sempadan pantai, dan zona rawan bencana tidak diperbolehkan untuk hunian — atau memiliki pembatasan ketat dalam pembangunan. Properti di zona ini mungkin terlihat sah hari ini, tapi rentan terhadap penertiban atau pembatasan di masa depan. <strong>Ini berbeda dari cek banjir saat survei langsung — ini tentang status resmi lahannya di peta risiko pemerintah.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Di Mana Mengeceknya</div>
+      <div class="ib-text">Peta zona banjir bisa dicek di website BPBD (Badan Penanggulangan Bencana Daerah) masing-masing kota. Untuk zona sempadan sungai, cek di Balai Besar Wilayah Sungai setempat. Notarismu juga bisa membantu pengecekan ini.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 17 -->
+<div class="checklist-item" id="item-17" onclick="toggleItem(17)">
+  <div class="ci-num">17</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-17"></div>
+      <div class="ci-content">
+        <div class="ci-title">Verifikasi batas tanah secara fisik dan pastikan tidak ada sengketa dengan tetangga</div>
+        <div class="ci-why">Sertifikat menyebutkan luas dan batas tanah, tapi tidak menunjukkan kondisi lapangan. Tembok yang berdiri bisa saja dibangun di atas lahan tetangga, atau sebaliknya. <strong>Minta penjual untuk menunjukkan batas tanah secara fisik, dan konfirmasi ke tetangga langsung bahwa batas tersebut tidak dalam perselisihan.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box">
+      <div class="wb-label">⚠ Sengketa Batas yang Diam-Diam</div>
+      <div class="wb-text">Sengketa batas lahan adalah salah satu sengketa properti yang paling umum dan paling lama diselesaikan di pengadilan. Penjual mungkin tidak menyebutkannya secara sukarela — selalu tanyakan langsung ke tetangga kiri, kanan, dan belakang.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 18 -->
+<div class="checklist-item" id="item-18" onclick="toggleItem(18)">
+  <div class="ci-num">18</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-18"></div>
+      <div class="ci-content">
+        <div class="ci-title">Konfirmasi tidak ada ahli waris lain yang belum menyetujui penjualan</div>
+        <div class="ci-why">Properti warisan yang dijual tanpa persetujuan semua ahli waris yang sah adalah salah satu sumber sengketa properti paling umum di Indonesia. Bahkan jika transaksi sudah selesai dan AJB sudah ditandatangani, gugatan dari ahli waris yang tidak setuju bisa membatalkan kepemilikanmu secara hukum. <strong>Minta surat pernyataan ahli waris yang sudah dinotariskan jika properti berasal dari warisan.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 19 -->
+<div class="checklist-item" id="item-19" onclick="toggleItem(19)">
+  <div class="ci-num">19</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-19"></div>
+      <div class="ci-content">
+        <div class="ci-title">Pastikan PBB (Pajak Bumi dan Bangunan) tidak menunggak</div>
+        <div class="ci-why">Tunggakan PBB adalah tanggungan yang melekat pada properti — bukan pada pemiliknya. Artinya, jika kamu membeli properti yang PBB-nya menunggak bertahun-tahun, <strong>kamu yang wajib melunasi seluruh tunggakan tersebut</strong> setelah kepemilikan berpindah. Minta bukti lunas PBB minimal 5 tahun terakhir sebelum proses lanjut.</div>
+        <div class="ci-tags">
+          <span class="ci-tag financial">Finansial</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 20 -->
+<div class="checklist-item" id="item-20" onclick="toggleItem(20)">
+  <div class="ci-num">20</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-20"></div>
+      <div class="ci-content">
+        <div class="ci-title">Minta dan baca sendiri seluruh dokumen asli — bukan hanya fotokopi</div>
+        <div class="ci-why">Fotokopi tidak bisa menunjukkan apakah sertifikat sudah dicap atau ditulis ulang di atas yang asli. Selalu minta melihat dokumen asli — sertifikat, IMB/PBG, KTP penjual, surat kuasa jika ada — dan bandingkan nomor serta detail-nya dengan data di BPN. <strong>Notaris independenmu dapat membantu verifikasi keaslian dokumen ini.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 21 -->
+<div class="checklist-item" id="item-21" onclick="toggleItem(21)">
+  <div class="ci-num">21</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-21"></div>
+      <div class="ci-content">
+        <div class="ci-title">Konfirmasi tidak ada tagihan utilitas (listrik, air, internet) yang tertunggak</div>
+        <div class="ci-why">Tagihan utilitas yang menunggak bisa mempersulit proses balik nama dan sambungan ulang setelah kepemilikan berpindah. Minta penjual menunjukkan bukti bayar tiga bulan terakhir untuk listrik, PDAM, dan iuran lingkungan jika ada. <strong>Untuk tagihan listrik, periksa juga apakah daya terpasang sudah sesuai kebutuhan kamu — upgrade daya butuh biaya tersendiri.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag financial">Finansial</span>
+          <span class="ci-tag tip">Tips</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FASE 5: PROSES TRANSAKSI ═══ -->
+<div class="phase-header">
+  <div class="phase-num">05</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Kelima — Saat Negosiasi & Akad</div>
+    <div class="phase-title">Proses Transaksi</div>
+    <div class="phase-desc">Fase ini penuh dengan keputusan yang terasa kecil tapi dampaknya besar. Tiga item berikut adalah yang paling sering dilewati karena "terasa percaya aja" — dan paling sering disesali.</div>
+  </div>
+  <div class="phase-count">3 item</div>
+</div>
+
+<!-- Item 22 -->
+<div class="checklist-item" id="item-22" onclick="toggleItem(22)">
+  <div class="ci-num">22</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-22"></div>
+      <div class="ci-content">
+        <div class="ci-title">Gunakan rekening titipan notaris untuk pembayaran DP — bukan transfer langsung ke penjual</div>
+        <div class="ci-why">Rekening titipan notaris (escrow) adalah mekanisme di mana DP disimpan oleh notaris — bukan langsung ke penjual — sampai semua kondisi terpenuhi. Jika proses gagal karena masalah legalitas, uangmu bisa dikembalikan. <strong>Transfer DP langsung ke penjual tanpa mekanisme escrow menempatkan posisimu dalam risiko jika terjadi sengketa.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 23 -->
+<div class="checklist-item" id="item-23" onclick="toggleItem(23)">
+  <div class="ci-num">23</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-23"></div>
+      <div class="ci-content">
+        <div class="ci-title">Dokumentasikan semua janji lisan dalam addendum tertulis sebelum akad</div>
+        <div class="ci-why">Janji yang hanya diucapkan tidak memiliki kekuatan hukum apapun. Furnitur yang "dikatakan" akan ditinggal, renovasi yang "dijanjikan" akan diselesaikan, tagihan yang "diklaim" sudah dibayar — semua ini harus tercatat dalam dokumen yang ditandatangani kedua pihak sebelum akad. <strong>Satu addendum singkat bisa mencegah perselisihan panjang setelah kunci berpindah tangan.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 24 -->
+<div class="checklist-item" id="item-24" onclick="toggleItem(24)">
+  <div class="ci-num">24</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-24"></div>
+      <div class="ci-content">
+        <div class="ci-title">Pastikan proses pengajuan KPR berjalan paralel dengan negosiasi harga</div>
+        <div class="ci-why">Kesalahan klasik: negosiasi harga sampai deal, baru mengajukan KPR — lalu KPR ditolak atau disetujui dengan plafon yang lebih rendah dari kebutuhan. <strong>Ajukan pre-approval KPR lebih dulu sebelum negosiasi serius dimulai</strong>, sehingga kamu tahu persis berapa yang bisa dibiayai bank dan tidak ada kejutan di fase terakhir.</div>
+        <div class="ci-tags">
+          <span class="ci-tag tip">Tips</span>
+          <span class="ci-tag financial">Finansial</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Apa Itu Pre-Approval KPR</div>
+      <div class="ib-text">Pre-approval adalah persetujuan awal dari bank bahwa kamu layak mendapat KPR hingga jumlah tertentu, sebelum properti spesifik ditentukan. Tidak semua bank menawarkan ini, tapi banyak yang mau melakukan analisis kelayakan informal yang bisa memberimu gambaran plafon yang realistis.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ FASE 6: MENJELANG & PASCA SERAH TERIMA ═══ -->
+<div class="phase-header">
+  <div class="phase-num">06</div>
+  <div class="phase-info">
+    <div class="phase-tag">Fase Keenam — Hari H dan Sesudahnya</div>
+    <div class="phase-title">Serah Terima & Pasca Akad</div>
+    <div class="phase-desc">Tiga item terakhir — dan yang paling sering dilupakan justru karena kamu sudah terlalu gembira mendekati hari kunci. Lakukan ini dengan kepala dingin.</div>
+  </div>
+  <div class="phase-count">3 item</div>
+</div>
+
+<!-- Item 25 -->
+<div class="checklist-item" id="item-25" onclick="toggleItem(25)">
+  <div class="ci-num">25</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-25"></div>
+      <div class="ci-content">
+        <div class="ci-title">Lakukan inspeksi fisik akhir pada hari yang sama dengan akad — bukan sehari sebelumnya</div>
+        <div class="ci-why">Kondisi properti bisa berubah antara survei terakhir dan hari akad. Furnitur yang "termasuk" bisa sudah dipindahkan. Kerusakan baru bisa sudah terjadi. Setelah akad ditandatangani, <strong>seluruh kondisi properti menjadi tanggung jawabmu</strong>. Inspeksi di hari yang sama memberikanmu leverage untuk meminta perbaikan atau penyesuaian harga jika ada ketidaksesuaian.</div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag physical">Fisik</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 26 -->
+<div class="checklist-item" id="item-26" onclick="toggleItem(26)">
+  <div class="ci-num">26</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-26"></div>
+      <div class="ci-content">
+        <div class="ci-title">Catat dan foto angka meter listrik, air, dan gas pada saat serah terima</div>
+        <div class="ci-why">Dokumentasi angka meter pada hari serah terima adalah bukti hukum bahwa tagihan sebelum tanggal tersebut bukan tanggung jawabmu. Tanpa ini, kamu bisa bertanggung jawab atas tagihan yang belum dibayar pemilik lama — atau tidak punya bukti jika terjadi perselisihan di kemudian hari. <strong>Foto meter + foto bersama penjual di hari yang sama, dengan tanggal pada foto.</strong></div>
+        <div class="ci-tags">
+          <span class="ci-tag tip">Tips</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Item 27 -->
+<div class="checklist-item" id="item-27" onclick="toggleItem(27)">
+  <div class="ci-num">27</div>
+  <div class="ci-body">
+    <div class="ci-top">
+      <div class="ci-check" id="check-27"></div>
+      <div class="ci-content">
+        <div class="ci-title">Segera proses balik nama sertifikat dan roya KPR setelah akad</div>
+        <div class="ci-why">Balik nama adalah proses pemindahan nama di sertifikat dari penjual ke namamu. Ini bukan otomatis setelah AJB ditandatangani — harus diproses secara aktif ke BPN. <strong>Setiap hari penundaan adalah hari di mana properti secara resmi masih atas nama penjual.</strong> Untuk KPR yang sudah lunas, segera proses roya agar sertifikat bersih dari catatan hipotik bank.</div>
+        <div class="ci-tags">
+          <span class="ci-tag urgent">Urgent</span>
+          <span class="ci-tag legal">Legal</span>
+        </div>
+      </div>
+    </div>
+    <div class="insight-box">
+      <div class="ib-label">Waktu Proses Balik Nama</div>
+      <div class="ib-text">Proses balik nama di BPN biasanya memakan waktu 14–30 hari kerja jika semua dokumen lengkap. Notaris atau PPAT yang menangani AJB-mu seharusnya langsung mengurus proses ini — konfirmasi bahwa mereka akan melakukan ini segera setelah akad ditandatangani.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .inner-page -->
+</div><!-- .page-wrap -->
+
+<!-- ══ COMPLETION ══ -->
+<div class="page-wrap">
+<div class="page-break"><div class="pb-line"></div><div class="pb-dot"></div><div class="pb-line"></div></div>
+</div>
+
+<div class="page-wrap">
+<div class="completion-section" id="completion-section">
+
+  <div class="comp-seal">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="56" fill="rgba(13,27,46,0.8)" stroke="rgba(232,184,75,0.35)" stroke-width="2"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(232,184,75,0.12)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(232,184,75,0.06)" stroke-width="1"/>
+      <polyline points="38,62 54,78 84,46" fill="none" stroke="#E8B84B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="10" r="4" fill="#E8B84B"/>
+      <circle cx="60" cy="110" r="3" fill="rgba(232,184,75,0.3)"/>
+      <circle cx="10" cy="60" r="3" fill="rgba(232,184,75,0.2)"/>
+      <circle cx="110" cy="60" r="3" fill="rgba(232,184,75,0.2)"/>
+    </svg>
+  </div>
+
+  <h2 class="comp-title">Checklist<br><em>Selesai.</em></h2>
+  <div class="comp-divider"></div>
+  <p class="comp-sub">Kamu sudah melewati semua yang perlu diperiksa sebelum membuat keputusan terbesar secara finansial dalam hidupmu. Beli dengan percaya diri — bukan dengan was-was.</p>
+
+  <div class="comp-next">
+    <div class="comp-next-label">✦ Edisi Berikutnya dari sekilas.rumah</div>
+    <div class="comp-next-title">Panduan Negosiasi Harga Properti — Strategi yang Tidak Diajarkan di Manapun</div>
+    <div class="comp-next-desc">Edisi ketiga akan membahas taktik negosiasi spesifik yang digunakan pembeli properti berpengalaman: kapan menunjukkan minat, kapan pura-pura mundur, kalimat pembuka yang efektif, dan cara membaca sinyal dari penjual yang ingin cepat lepas. Ini yang akan membedakan berapa yang kamu bayar untuk properti yang sama.</div>
+    <div class="comp-next-pill">Segera Hadir di @sekilas.rumah →</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ CTA APRESIASI ══ -->
+<div class="page-wrap">
+<div class="apresiasi-section">
+  <div class="ap-eyebrow">✦ Bayar Seikhlasnya</div>
+  <h2 class="ap-title">E-book ini<br>gratis untuk dibaca.<br><em>Nilainya bukan.</em></h2>
+  <p class="ap-sub">Jika informasi di sini membantu kamu membuat keputusan properti yang lebih baik, apresiasi seikhlasnya adalah cara kamu mendukung konten seperti ini terus ada.</p>
+  <button class="ap-btn" onclick="window.open('https://sekilas.rumah','_blank')">
+    💛 Apresiasi Seikhlasnya
+  </button>
+  <div class="ap-note">Tidak ada nominal minimum. Tidak ada kewajiban. Hanya rasa terima kasih yang tulus.</div>
+</div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="page-wrap">
+<footer>
+  <div class="footer-brand">sekilas.rumah</div>
+  <div class="footer-tagline">Wawasan Property. Bahasa Manusia.</div>
+  <div class="footer-disclaimer">
+    E-book ini adalah konten edukasi — bukan konsultasi hukum, pajak, atau finansial.
+    Selalu verifikasi informasi dengan profesional hukum properti terpercaya sebelum membuat keputusan transaksi.
+    © 2025 sekilas.rumah · Edisi Kedua
+  </div>
+</footer>
+</div>
+
+<script>
+/* ── READING BAR ── */
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const pct=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
+  document.getElementById('reading-bar').style.width=pct+'%';
+});
+
+/* ── CHECKLIST LOGIC ── */
+let checked=new Set();
+
+function toggleItem(n){
+  const item=document.getElementById('item-'+n);
+  const chk=document.getElementById('check-'+n);
+  if(checked.has(n)){
+    checked.delete(n);
+    item.classList.remove('checked');
+    chk.textContent='';
+  }else{
+    checked.add(n);
+    item.classList.add('checked');
+    chk.textContent='';// will show via CSS ::after
+  }
+  updateProgress();
+}
+
+function updateProgress(){
+  const cnt=checked.size;
+  const pct=Math.round((cnt/27)*100);
+  document.getElementById('pf-count').textContent=cnt;
+  document.getElementById('pf-fill').style.width=pct+'%';
+}
+
+/* ── SIDEBAR FADE ON COMPLETE ── */
+function checkCompletion(){
+  if(checked.size===27){
+    document.getElementById('completion-section').style.opacity='1';
+  }
+}
+
+updateProgress();
+
+/* ── NAV HIGHLIGHT ── */
+document.querySelectorAll('.nav-item').forEach(a=>{
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
